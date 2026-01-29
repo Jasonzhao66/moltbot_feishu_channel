@@ -1,0 +1,99 @@
+# moltbot-feishu
+
+[![npm version](https://img.shields.io/npm/v/moltbot-feishu.svg)](https://www.npmjs.com/package/moltbot-feishu)
+
+让你的Moltbot/CLawdbot AI 助手接入飞书，一行命令搞定。
+
+## 特点
+
+- **无需服务器** — 基于 WebSocket，本地运行即可
+- **私聊+群聊** — 都支持，群里@机器人或直接提问
+- **图片文件** — 收发都行
+- **多账号** — 可以同时接多个飞书机器人
+
+## 快速开始
+
+### 1. 创建飞书机器人
+
+1. 打开 [飞书开放平台](https://open.feishu.cn/app) → 创建企业自建应用
+2. 添加「机器人」能力
+3. 权限配置，开启：
+   - `im:message`（发消息）
+   - `im:message.group_at_msg`（群聊@消息）
+   - `im:message.p2p_msg`（私聊消息）
+4. 事件订阅 → 添加 `im.message.receive_v1` → 选择「**使用长连接接收事件**」
+5. 版本管理 → 创建版本 → 申请上线
+6. 记下 **App ID**（cli_xxx）和 **App Secret**
+
+### 2. 安装插件
+
+```bash
+clawdbot plugins install moltbot-feishu
+```
+
+### 3. 配置
+
+运行向导：
+
+```bash
+clawdbot setup feishu
+```
+
+或者直接编辑 `clawdbot.json`：
+
+```json
+{
+  "channels": {
+    "feishu": {
+      "enabled": true,
+      "appId": "cli_你的AppID",
+      "appSecret": "你的AppSecret"
+    }
+  }
+}
+```
+
+### 4. 启动
+
+```bash
+clawdbot gateway restart
+```
+
+去飞书找你的机器人聊天吧 🎉
+
+## 群聊说明
+
+在群里，机器人不会回复每条消息（避免刷屏）。它只在以下情况回复：
+
+- 被 @
+- 消息以问号结尾
+- 消息包含"帮"、"请"、"怎么"等求助词
+
+## 常见问题
+
+**Q: 机器人收不到消息？**
+
+检查：
+1. 应用已发布上线（不是草稿状态）
+2. 事件订阅选的是「长连接」不是「webhook」
+3. 权限都开了
+
+**Q: 群聊不回复？**
+
+试试 @机器人，或者在消息末尾加个问号。
+
+**Q: 怎么查看状态？**
+
+```bash
+clawdbot channels status feishu
+```
+
+## 链接
+
+- [Moltbot 文档](https://docs.molt.bot)
+- [飞书开放平台文档](https://open.feishu.cn/document/home/index)
+- [问题反馈](https://github.com/AlexAnys/moltbot-feishu/issues)
+
+## 协议
+
+MIT
